@@ -27,23 +27,29 @@ class ContactApplication : AppCompatActivity() {
             insets
         }
 
-        contactData = ArrayList<Contact>();
+        contactData = ArrayList<Contact>().apply {
+            add(Contact("Mahi 0", "+91 983872878734"))
+            add(Contact("Mahi 1", "+91 983872878734"))
+            add(Contact("Mahi 2", "+91 983872878734"))
+            add(Contact("Mahi 3", "+91 983872878734"))
+            add(Contact("Mahi 4", "+91 983872878734"))
+            add(Contact("Mahi 5", "+91 983872878734"))
+        };
 
         val btnAddContact = findViewById<Button>(R.id.btn_add_contact)
 
         val adapter = ContactAdapter(this@ContactApplication, contactData)
 
         val contactList = findViewById<ListView>(R.id.contact_list)
-
         contactList.adapter = adapter
-
+        val dialog = addContactDialog { adapter.notifyDataSetChanged() }
         btnAddContact.setOnClickListener {
-            addContactDialog(adapterAction = {
-                adapter.notifyDataSetChanged()
-            }).show()
+//            addContactDialog(adapterAction = {
+////                adapter.notifyDataSetChanged() // restart whole adpater
+//            }).show()
+            dialog.show()
         }
     }
-
 
     private fun addContactDialog(adapterAction : (()->Unit) ): Dialog {
         return Dialog(this@ContactApplication).apply {
